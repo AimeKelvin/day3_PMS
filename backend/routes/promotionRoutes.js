@@ -1,0 +1,10 @@
+import express from 'express';
+import { createPromotion, deletePromotion, getPromotions, updatePromotion } from '../controllers/promotionController.js';
+import { requireAuth } from '../middlewares/authMiddleware.js';
+const router = express.Router();
+router.use(requireAuth);
+router.get('/', getPromotions);
+router.post('/', createPromotion);
+router.put('/:id', updatePromotion);
+router.delete('/:id', deletePromotion);
+export default router;

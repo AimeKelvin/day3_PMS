@@ -1,0 +1,10 @@
+import express from 'express';
+import { createVehicle, deleteVehicle, getVehicles, updateVehicle } from '../controllers/vehicleController.js';
+import { requireAuth } from '../middlewares/authMiddleware.js';
+const router = express.Router();
+router.use(requireAuth);
+router.get('/', getVehicles);
+router.post('/', createVehicle);
+router.put('/:plate', updateVehicle);
+router.delete('/:plate', deleteVehicle);
+export default router;

@@ -1,0 +1,10 @@
+import express from 'express';
+import { createPromotionVehicle, deletePromotionVehicle, getPromotionVehicles, updatePromotionVehicle } from '../controllers/promotionVehicleController.js';
+import { requireAuth } from '../middlewares/authMiddleware.js';
+const router = express.Router();
+router.use(requireAuth);
+router.get('/', getPromotionVehicles);
+router.post('/', createPromotionVehicle);
+router.put('/:id', updatePromotionVehicle);
+router.delete('/:id', deletePromotionVehicle);
+export default router;

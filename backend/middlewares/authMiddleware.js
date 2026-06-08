@@ -1,0 +1,16 @@
+export function requireAuth(req, res, next) {
+  if (!req.session?.user) {
+    return res.status(401).json({ message: 'Please login first' });
+  }
+  next();
+}
+
+export function requireAdmin(req, res, next) {
+  if (!req.session?.user) {
+    return res.status(401).json({ message: 'Please login first' });
+  }
+  if (req.session.user.Role !== 'Admin') {
+    return res.status(403).json({ message: 'Admin access required' });
+  }
+  next();
+}

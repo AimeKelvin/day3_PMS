@@ -1,0 +1,10 @@
+import express from 'express';
+import { createCustomer, deleteCustomer, getCustomers, updateCustomer } from '../controllers/customerController.js';
+import { requireAuth } from '../middlewares/authMiddleware.js';
+const router = express.Router();
+router.use(requireAuth);
+router.get('/', getCustomers);
+router.post('/', createCustomer);
+router.put('/:id', updateCustomer);
+router.delete('/:id', deleteCustomer);
+export default router;

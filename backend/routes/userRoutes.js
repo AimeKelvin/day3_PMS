@@ -1,0 +1,10 @@
+import express from 'express';
+import { createUser, deleteUser, getUsers, updateMyProfile, updateUser } from '../controllers/userController.js';
+import { requireAdmin, requireAuth } from '../middlewares/authMiddleware.js';
+const router = express.Router();
+router.put('/me', requireAuth, updateMyProfile);
+router.get('/', requireAdmin, getUsers);
+router.post('/', requireAdmin, createUser);
+router.put('/:id', requireAdmin, updateUser);
+router.delete('/:id', requireAdmin, deleteUser);
+export default router;
